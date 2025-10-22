@@ -1,0 +1,27 @@
+<h1>ツイート一覧</h1>
+
+<% @tweets.each do |e| %>
+    <%= e.message %>
+    <%= e.like_users.count %>
+    <%= link_to '削除', tweet_path(e), data: {turbo_method: :delete} %>
+   
+    <% if session[:login_uid] %>
+        <%= link_to 'いいね', likes_path(tweet_id: e.id), data: { turbo_method: :post } %>
+        <%= link_to 'いいね削除', like_path(e), data: { turbo_method: :delete } %>
+    <% end %>
+<br>
+<% end %>
+
+<br>
+
+<% if session[:login_uid] %>
+  <%= link_to "ツイート追加", new_tweet_path %><br>
+<% end %>
+
+<br>
+
+<%= link_to "ユーザー新規追加", new_user_path %><br>
+<%= link_to "ログイン", top_main_path %><br>
+<%= link_to "ログアウト", top_logout_path %><br>
+ログイン中UID：<%= session[:login_uid] %>
+
