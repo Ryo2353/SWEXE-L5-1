@@ -8,7 +8,13 @@ class TweetsController < ApplicationController
   end
 
   def create
-    @tweet = Tweet.new(message: params[:tweet][:message], user_id: 4)
+    user = User.find_by(uid: session[:login_uid])
+    if user.nil?
+      redirect_to login_path, alert: "ログインしてください"
+      return
+    end
+    
+    @tweet = Tweet.new(message: params[:tweet][:message], user_id: user.id)
     if @tweet.save
       redirect_to tweets_path, notice: "登録完了"
     else
