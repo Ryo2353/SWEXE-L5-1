@@ -8,8 +8,7 @@ class UsersController < ApplicationController
   end
 
   def create
-    encrypted_pass = BCrypt::Password.create(params[:user][:pass])
-    @user = User.new(uid: params[:user][:uid], pass: encrypted_pass, age: params[:user][:age])
+    @user = User.new(uid: params[:user][:uid], password: params[:user][:password], age: params[:user][:age], password_confirmation: params[:user][:password_confirmation])
     if @user.save
       session[:login_uid] = @user.uid
       redirect_to tweets_path, notice: "登録完了"
